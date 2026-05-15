@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Alodie Oniria</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --cream: #f5eee8;
+      --soft: #d8c7bd;
+      --dark: #0f0d0c;
+      --glass: rgba(20, 16, 15, 0.58);
+      --line: rgba(245, 238, 232, 0.28);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--cream);
+      background: var(--dark);
+      overflow: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url("alodie-24-7.jpg") center center / cover no-repeat;
+      filter: brightness(0.38) contrast(1.08) saturate(0.85);
+      transform: scale(1.05);
+      z-index: -3;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(92, 62, 52, 0.22), rgba(7, 6, 6, 0.78) 72%),
+        linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.68));
+      z-index: -2;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.14;
+      background-image:
+        repeating-radial-gradient(circle at 0 0, rgba(255,255,255,0.18) 0 1px, transparent 1px 4px);
+      mix-blend-mode: soft-light;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 410px;
+      min-height: 650px;
+      border-radius: 30px;
+      padding: 26px 24px;
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.46);
+      backdrop-filter: blur(13px);
+      -webkit-backdrop-filter: blur(13px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 24px;
+      pointer-events: none;
+    }
+
+    .page {
+      min-height: 598px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      animation: fade 0.55s ease;
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .eyebrow {
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: rgba(245, 238, 232, 0.68);
+      margin-bottom: 15px;
+    }
+
+    h1, h2 {
+      font-weight: 400;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 45px;
+      line-height: 1.04;
+      letter-spacing: -1px;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      font-size: 32px;
+      line-height: 1.13;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 17px;
+      line-height: 1.72;
+      margin: 0;
+      color: rgba(245, 238, 232, 0.90);
+    }
+
+    .line {
+      width: 76px;
+      height: 1px;
+      background: var(--line);
+      margin: 22px auto;
+    }
+
+    .envelope {
+      width: 150px;
+      height: 98px;
+      margin-bottom: 28px;
+      position: relative;
+      border-radius: 10px;
+      background: rgba(245, 238, 232, 0.90);
+      box-shadow: 0 22px 42px rgba(0,0,0,0.28);
+      animation: envelopeFloat 2.6s infinite ease-in-out;
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(145deg, transparent 49%, rgba(43, 33, 31, 0.22) 50%, transparent 51%),
+        linear-gradient(215deg, transparent 49%, rgba(43, 33, 31, 0.22) 50%, transparent 51%);
+      border-radius: 10px;
+    }
+
+    .envelope::after {
+      content: "♡";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -42%);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #2b211f;
+      color: #f5eee8;
+      font-size: 16px;
+    }
+
+    @keyframes envelopeFloat {
+      0%, 100% {
+        transform: translateY(0) rotate(-1.5deg);
+      }
+      50% {
+        transform: translateY(-8px) rotate(1.5deg);
+      }
+    }
+
+    .typing {
+      min-height: 28px;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: rgba(245, 238, 232, 0.72);
+      margin-bottom: 18px;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 1px solid rgba(245, 238, 232, 0.72);
+      animation: typing 2.4s steps(20, end), blink 0.8s infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 190px; }
+    }
+
+    @keyframes blink {
+      0%, 100% { border-color: transparent; }
+      50% { border-color: rgba(245, 238, 232, 0.72); }
+    }
+
+    .photo-strip {
+      width: 100%;
+      height: 155px;
+      border-radius: 22px;
+      overflow: hidden;
+      margin: 2px 0 24px;
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 16px 36px rgba(0,0,0,0.30);
+      position: relative;
+    }
+
+    .photo-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.86) saturate(0.86);
+    }
+
+    .photo-strip::after {
+      content: "24/7 kind of feeling";
+      position: absolute;
+      left: 16px;
+      bottom: 12px;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.78);
+    }
+
+    button, .answer-link {
+      margin-top: 30px;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 24px;
+      min-width: 156px;
+      background: rgba(245, 238, 232, 0.92);
+      color: #211817;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 14px 28px rgba(0,0,0,0.28);
+      transition: 0.22s ease;
+      display: inline-block;
+    }
+
+    button:hover, .answer-link:hover {
+      transform: translateY(-2px) scale(1.02);
+      background: #fff8f2;
+    }
+
+    .secondary {
+      margin-top: 14px;
+      background: transparent;
+      color: rgba(245, 238, 232, 0.82);
+      border: 1px solid rgba(245, 238, 232, 0.28);
+      box-shadow: none;
+    }
+
+    .tiny {
+      margin-top: 18px;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      line-height: 1.5;
+      color: rgba(245, 238, 232, 0.52);
+    }
+
+    .counter {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: rgba(245, 238, 232, 0.46);
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(245, 238, 232, 0.22);
+      font-size: 18px;
+      animation: float 5s infinite ease-in-out;
+      z-index: 1;
+    }
+
+    .heart.one {
+      top: 54px;
+      left: 32px;
+    }
+
+    .heart.two {
+      right: 34px;
+      bottom: 86px;
+      animation-delay: 1.2s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="grain"></div>
+
+  <main class="card">
+    <span class="heart one">♡</span>
+    <span class="heart two">♡</span>
+
+    <section class="page active intro-page">
+      <div class="envelope"></div>
+      <div class="typing">you have a message</div>
+      <p>
+        It is better with the song on.<br>
+        Tap once, then read it slowly.
+      </p>
+      <button onclick="startExperience()">Open message</button>
+      <div class="tiny">from someone who finally found the courage.</div>
+    </section>
+
+    <section class="page">
+      <div class="eyebrow">for the one i should have told sooner</div>
+      <h1>For<br>Alodie Oniria</h1>
+      <p>
+        I made something for you again.<br>
+        But this time,<br>
+        it is not just to make you smile.<br><br>
+
+        This time,<br>
+        I want to tell you something<br>
+        I should have said a long time ago.
+      </p>
+      <button onclick="nextPage()">Start reading</button>
+    </section>
+
+    <section class="page">
+      <div class="eyebrow">01 / back then</div>
+      <h2>I think I had feelings for you.</h2>
+      <p>
+        Before I was brave enough<br>
+        to understand what they really meant.<br><br>
+
+        Back then,<br>
+        we had something familiar.<br>
+        Something warm.<br>
+        Something I was too afraid to ruin.<br><br>
+
+        So I kept it to myself.
+      </p>
+      <button onclick="nextPage()">Next</button>
+    </section>
+
+    <section class="page">
+      <div class="eyebrow">02 / the silence</div>
+      <h2>I didn’t stay quiet because it meant nothing.</h2>
+      <p>
+        I stayed quiet<br>
+        because you meant too much.<br><br>
+
+        I was scared that if I said it,<br>
+        everything between us would change.<br><br>
+
+        And maybe,<br>
+        by the time I finally understood my own heart,<br>
+        I was already too late.
+      </p>
+      <button onclick="nextPage()">Continue</button>
+    </section>
+
+    <section class="page">
+      <div class="eyebrow">03 / too late</div>
+      <h2>Your heart already had somewhere else to go.</h2>
+      <p>
+        So I tried to accept it.<br>
+        I tried to let the feeling stay<br>
+        as something quiet.<br><br>
+
+        Something I never said.<br>
+        Something I thought<br>
+        I had to leave behind.
+      </p>
+      <button onclick="nextPage()">Next</button>
+    </section>
+
+    <section class="page">
+      <div class="eyebrow">04 / again</div>
+      <h2>Then somehow, we found each other again.</h2>
+      <p>
+        With the same familiar feeling.<br>
+        The same way of talking.<br>
+        The same warmth<br>
+        I thought I had already learned to let go of.<br><br>
+
+        But this time,<br>
+        it felt different.
+      </p>
+      <button onclick="nextPage()">Keep going</button>
+    </section>
+
+    <section class="page">
+      <div class="photo-strip">
+        <img src="alodie-24-7.jpg" alt="Alodie Oniria" />
+      </div>
+      <div class="eyebrow">05 / when i was not okay</div>
+      <h2>You were there.</h2>
+      <p>
+        You didn’t have to do anything big.<br>
+        You didn’t have to say everything perfectly.<br><br>
+
+        But your presence stayed close enough<br>
+        to make my heart feel less alone.<br><br>
+
+        And maybe that was when<br>
+        the feeling came back.
+      </p>
+      <button onclick="nextPage()">Next</button>
+    </section>
+
+    <section class="page">
+      <div class="eyebrow">06 / deeper</div>
+      <h2>Only this time, it grew deeper.</h2>
+      <p>
+        Not just a small crush.<br>
+        Not just an old feeling coming back.<br>
+        Not just something I can laugh off and hide.<br><br>
+
+        It became love.<br><br>
+
+        A love that feels too big<br>
+        to keep pretending<br>
+        it is nothing.
+      </p>
+      <button onclick="nextPage()">One more</button>
+    </section>
+
+    <section class="page">
+      <div class="eyebrow">07 / now</div>
+      <h2>I don’t want to waste this again.</h2>
+      <p>
+        I don’t want to be late again.<br>
+        I don’t want to lose you<br>
+        just because I was too scared to be honest.<br><br>
+
+        Because what I feel for you now<br>
+        is not something small.<br><br>
+
+        It is love.<br>
+        And it has grown bigger<br>
+        than I know how to hide.
+      </p>
+      <button onclick="nextPage()">One last letter</button>
+    </section>
+
+    <section class="page">
+      <div class="eyebrow">one last letter</div>
+      <h2>I said everything I could here.</h2>
+      <div class="line"></div>
+      <p>
+        The rest,<br>
+        I left in one last letter for you.<br><br>
+
+        If your heart has an answer,<br>
+        you can open it there.<br><br>
+
+        No pressure.<br>
+        No rush.<br><br>
+
+        Just you,<br>
+        me,<br>
+        and the truth I finally found<br>
+        the courage to say.
+      </p>
+
+      <a class="answer-link" href="https://gifft.me/o/l/zmjrpbrp8g4ffuxrycxllqd0" target="_blank">
+        Open the letter
+      </a>
+
+      <button class="secondary" onclick="restart()">Read again</button>
+    </section>
+
+    <div class="counter" id="counter">Message</div>
+  </main>
+
+  <audio id="song" src="24-7.mp3" loop></audio>
+
+  <script>
+    let page = 0;
+    const pages = document.querySelectorAll('.page');
+    const counter = document.getElementById('counter');
+    const song = document.getElementById('song');
+
+    function updateCounter() {
+      if (page === 0) {
+        counter.textContent = 'Message';
+      } else {
+        counter.textContent =
+          String(page).padStart(2, '0') +
+          ' / ' +
+          String(pages.length - 1).padStart(2, '0');
+      }
+    }
+
+    function showPage(index) {
+      pages[page].classList.remove('active');
+      page = index;
+      pages[page].classList.add('active');
+      updateCounter();
+    }
+
+    function nextPage() {
+      if (page < pages.length - 1) {
+        showPage(page + 1);
+      }
+    }
+
+    function playMusic() {
+      song.volume = 0.58;
+      song.play().catch(() => {
+        console.log('Audio needs another tap to play.');
+      });
+    }
+
+    function startExperience() {
+      playMusic();
+      nextPage();
+    }
+
+    function restart() {
+      song.currentTime = 0;
+      playMusic();
+      showPage(0);
+    }
+
+    updateCounter();
+  </script>
+</body>
+</html>
